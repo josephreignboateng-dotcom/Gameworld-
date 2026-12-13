@@ -1,0 +1,349 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameWorld | Ghana Gaming</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d18;color:white;font-family:Arial,sans-serif}
+
+header{
+ background:#111d32;padding:17px;
+ display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;z-index:5
+}
+.logo{font-size:25px;font-weight:bold;color:#00e5ff}
+.logo span{color:white}
+.country{color:#ffd43b;font-size:13px}
+
+.hero{
+ padding:55px 18px;text-align:center;
+ background:linear-gradient(135deg,#102e55,#17122e)
+}
+.hero h1{font-size:32px;margin-bottom:15px}
+.hero h1 span{color:#00e5ff}
+.hero p{color:#c5d4e8;line-height:1.7}
+
+button{cursor:pointer;border:0;border-radius:8px;font-weight:bold}
+.hero button,.play{
+ background:#00d9ee;color:#06111e;
+ padding:12px 20px;margin-top:15px
+}
+
+.search{
+ display:block;width:90%;max-width:500px;
+ margin:22px auto;padding:14px;border-radius:9px;
+ border:1px solid #314664;background:#15243b;
+ color:white;font-size:16px
+}
+
+.section{padding:22px 15px}
+.section h2{color:#00e5ff;margin-bottom:18px}
+
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:14px
+}
+.game{
+ background:#14233a;border:1px solid #263e60;
+ border-radius:12px;overflow:hidden;
+ text-align:center;padding-bottom:15px
+}
+.cover{
+ height:145px;background:#091426;
+ display:flex;align-items:center;justify-content:center;
+ padding:12px
+}
+.cover img{
+ width:100%;height:100%;object-fit:contain
+}
+.fallback{
+ display:none;width:100%;height:100%;
+ place-items:center;font-size:24px;font-weight:bold;
+ color:#00e5ff;text-align:center
+}
+.game h3{font-size:15px;margin:12px 5px}
+.game p{font-size:12px;color:#aebed2}
+.play{padding:10px 18px}
+
+.payment{
+ margin:20px 15px;padding:23px;
+ background:#14243c;border:1px solid #00d9ee;
+ border-radius:12px;text-align:center
+}
+.payment h2{color:#00e5ff;margin-bottom:12px}
+.payment p{margin:9px 0;color:#d4e0ef}
+.price{font-size:30px;color:#00e5ff;font-weight:bold}
+
+footer{
+ margin-top:30px;background:#111d32;
+ text-align:center;padding:25px;color:#aabbd0
+}
+
+.modal{
+ display:none;position:fixed;inset:0;background:#000d;
+ z-index:10;align-items:center;justify-content:center;padding:15px
+}
+.modal-content{
+ background:#15243b;border:1px solid #00d9ee;
+ border-radius:15px;padding:23px;width:100%;max-width:430px;
+ max-height:90vh;overflow:auto
+}
+.modal-content h2{color:#00e5ff;margin-bottom:15px}
+.detail{background:#0b1628;padding:13px;border-radius:8px;margin:12px 0}
+.detail p{margin:7px 0}
+.copy,.submit,.close{
+ width:100%;padding:12px;margin-top:12px
+}
+.copy{background:#00d9ee;color:#06111e}
+.submit{background:#21d17d;color:#06111e}
+.close{background:#35445b;color:white}
+input{
+ width:100%;padding:13px;margin-top:10px;
+ border:1px solid #405573;border-radius:8px;
+ background:#091426;color:white;font-size:16px
+}
+.small{font-size:12px;color:#aebed2;line-height:1.7}
+
+@media(min-width:650px){
+ .games{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">GAME<span>WORLD</span></div>
+ <div class="country">🇬🇭 GHANA</div>
+</header>
+
+<section class="hero">
+ <h1>WELCOME TO <span>GAMEWORLD</span></h1>
+ <p>Discover your favourite games.<br>Play More. Enjoy More.</p>
+ <button onclick="document.getElementById('gameSection').scrollIntoView()">
+ EXPLORE GAMES
+ </button>
+</section>
+
+<input class="search" id="search"
+ placeholder="🔍 Search for a game..." oninput="searchGames()">
+
+<section class="section" id="gameSection">
+<h2>🔥 POPULAR GAMES</h2>
+
+<div class="games">
+
+<div class="game" data-name="free fire">
+ <div class="cover">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Freefirelogo.png"
+  alt="Free Fire logo"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="fallback">FREE FIRE</div>
+ </div>
+ <h3>Free Fire</h3>
+ <p>Battle Royale</p>
+ <button class="play" onclick="openPayment('Free Fire')">PLAY NOW</button>
+</div>
+
+<div class="game" data-name="efootball">
+ <div class="cover">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/EFootball_colored_logo.svg"
+  alt="eFootball logo"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="fallback">eFOOTBALL</div>
+ </div>
+ <h3>eFootball</h3>
+ <p>Football</p>
+ <button class="play" onclick="openPayment('eFootball')">PLAY NOW</button>
+</div>
+
+<div class="game" data-name="dream league soccer dls">
+ <div class="cover">
+  <img src="https://gamedls.net/wp-content/uploads/2023/04/LOGO-DLS-DEFAULT-8.png"
+  alt="Dream League Soccer logo"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="fallback">DREAM LEAGUE SOCCER</div>
+ </div>
+ <h3>Dream League Soccer</h3>
+ <p>Football</p>
+ <button class="play" onclick="openPayment('Dream League Soccer')">PLAY NOW</button>
+</div>
+
+<div class="game" data-name="ea sports fc">
+ <div class="cover">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/EA_Sports_FC_logo.svg"
+  alt="EA SPORTS FC logo"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="fallback">EA SPORTS FC</div>
+ </div>
+ <h3>EA SPORTS FC</h3>
+ <p>Football</p>
+ <button class="play" onclick="openPayment('EA SPORTS FC')">PLAY NOW</button>
+</div>
+
+<div class="game" data-name="roblox">
+ <div class="cover">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Roblox_Logo.svg"
+  alt="Roblox logo"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="fallback">ROBLOX</div>
+ </div>
+ <h3>Roblox</h3>
+ <p>Adventure</p>
+ <button class="play" onclick="openPayment('Roblox')">PLAY NOW</button>
+</div>
+
+<div class="game" data-name="subway surfers">
+ <div class="cover">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Subway_Surfers_logo.png"
+  alt="Subway Surfers logo"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="fallback">SUBWAY SURFERS</div>
+ </div>
+ <h3>Subway Surfers</h3>
+ <p>Adventure</p>
+ <button class="play" onclick="openPayment('Subway Surfers')">PLAY NOW</button>
+</div>
+
+<div class="game" data-name="temple run">
+ <div class="cover">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Run_logo.png"
+  alt="Temple Run logo"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="fallback">TEMPLE RUN</div>
+ </div>
+ <h3>Temple Run</h3>
+ <p>Adventure</p>
+ <button class="play" onclick="openPayment('Temple Run')">PLAY NOW</button>
+</div>
+
+<div class="game" data-name="asphalt racing">
+ <div class="cover">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Asphalt_Legends_Unite_Logosu.png"
+  alt="Asphalt logo"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="fallback">ASPHALT</div>
+ </div>
+ <h3>Asphalt Racing</h3>
+ <p>Racing</p>
+ <button class="play" onclick="openPayment('Asphalt Racing')">PLAY NOW</button>
+</div>
+
+</div>
+</section>
+
+<section class="payment">
+ <h2>💳 GAMEWORLD PAYMENTS</h2>
+ <p>Supported country: Ghana 🇬🇭</p>
+ <p>Payment per play</p>
+ <div class="price">GH₵10</div>
+ <p>MTN Mobile Money</p>
+ <p>Follow the payment instructions when selecting a game.</p>
+</section>
+
+<footer>
+ <h3>GAMEWORLD 🎮</h3>
+ <p>Play More. Enjoy More.</p>
+ <p>Ghana Gaming Platform</p>
+ <p>© 2026 GameWorld</p>
+</footer>
+
+<div class="modal" id="paymentModal">
+<div class="modal-content">
+
+<h2>🎮 GAMEWORLD PAYMENT</h2>
+<p id="selectedGame">Selected game</p>
+
+<div class="detail">
+ <p>Network: <b>MTN MoMo</b></p>
+ <p>MoMo Number: <b>0535855932</b></p>
+ <p>Account Name: <b>Janet Obenewa Boateng</b></p>
+ <p>Amount: <b class="price">GH₵10</b></p>
+</div>
+
+<button class="copy" onclick="copyNumber()">COPY MOMO NUMBER</button>
+
+<p style="margin-top:18px">Payment instructions:</p>
+<p class="small">
+1. Open your MTN MoMo menu.<br>
+2. Choose Send Money.<br>
+3. Enter the number above.<br>
+4. Check the recipient name carefully.<br>
+5. Send GH₵10 only if the displayed name is correct.<br>
+6. Keep your transaction ID.
+</p>
+
+<input id="transaction" placeholder="Enter payment transaction ID">
+
+<button class="submit" onclick="submitPayment()">
+SUBMIT PAYMENT REFERENCE
+</button>
+
+<p class="small" style="margin-top:12px">
+Your payment must be checked by the administrator.
+Submitting a reference does not confirm payment or unlock a game.
+Never share your MoMo PIN or OTP.
+</p>
+
+<button class="close" onclick="closePayment()">CLOSE</button>
+
+</div>
+</div>
+
+<script>
+let selected = "";
+
+function openPayment(game){
+ selected = game;
+ document.getElementById("selectedGame").innerText =
+ "Selected game: " + game;
+ document.getElementById("transaction").value = "";
+ document.getElementById("paymentModal").style.display = "flex";
+}
+
+function closePayment(){
+ document.getElementById("paymentModal").style.display = "none";
+}
+
+function copyNumber(){
+ const number = "0535855932";
+
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(number)
+  .then(()=>alert("MoMo number copied: "+number))
+  .catch(()=>alert("Please copy manually: "+number));
+ }else{
+  alert("Please copy manually: "+number);
+ }
+}
+
+function submitPayment(){
+ const reference = document.getElementById("transaction").value.trim();
+
+ if(!reference){
+  alert("Please enter your transaction ID.");
+  return;
+ }
+
+ alert(
+ "Your reference has NOT been sent to the administrator or verified. " +
+ "Please contact the administrator to confirm payment."
+ );
+}
+
+function searchGames(){
+ const value = document.getElementById("search").value.toLowerCase();
+
+ document.querySelectorAll(".game").forEach(game=>{
+  game.style.display =
+   game.dataset.name.includes(value) ? "block" : "none";
+ });
+}
+</script>
+
+</body>
+</html>
